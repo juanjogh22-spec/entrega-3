@@ -1,0 +1,159 @@
+// _mixins.scss
+// Mixins SASS reutilizables para Air Jordan Store
+
+// === MIXIN PARA RESPONSIVE DESIGN ===
+@mixin respond-to($breakpoint) {
+    @if $breakpoint == mobile {
+    @media (max-width: $breakpoint-mobile) {
+    @content;
+    }
+}
+    @else if $breakpoint == tablet {
+    @media (min-width: $breakpoint-mobile) and (max-width: $breakpoint-desktop) {
+    @content;
+    }
+}
+    @else if $breakpoint == desktop {
+    @media (min-width: $breakpoint-desktop) {
+    @content;
+    }
+}
+}
+
+// === MIXIN PARA FLEXBOX ===
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@mixin flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+// === MIXIN PARA TRANSICIONES ===
+@mixin transition($properties...) {
+    transition: $properties $transition-normal;
+}
+
+// === MIXIN PARA SOMBRAS CON HOVER ===
+@mixin card-shadow {
+    box-shadow: $shadow-large;
+    @include transition(box-shadow, transform);
+
+&:hover {
+    box-shadow: 0 15px 60px rgba(255, 0, 0, 0.6);
+    transform: translateY(-10px);
+}
+}
+
+// === MIXIN PARA GRADIENTES ===
+@mixin gradient-bg($direction, $color1, $color2) {
+    background: linear-gradient($direction, $color1, $color2);
+}
+
+// === MIXIN PARA BOTONES ===
+@mixin button-base($bg-color, $text-color) {
+    background: linear-gradient(135deg, $bg-color 0%, darken($bg-color, 10%) 100%);
+    color: $text-color;
+    border: none;
+    padding: $spacing-md $spacing-xl;
+    font-family: $font-primary;
+    font-size: $font-size-large;
+    letter-spacing: 3px;
+    cursor: pointer;
+    border-radius: $radius-medium;
+@include transition(all);
+    box-shadow: 0 0 25px rgba($bg-color, 0.6);
+
+&:hover {
+    background: linear-gradient(135deg, $color-accent 0%, darken($color-accent, 10%) 100%);
+    color: $color-secondary;
+    transform: scale(1.08);
+    box-shadow: $shadow-glow-gold;
+}  
+
+&:active {
+    transform: scale(1.02);
+}
+}
+
+// === MIXIN PARA TEXT GLOW ===
+@mixin text-glow($color) {
+    text-shadow: 
+    0 0 20px rgba($color, 1),
+    0 0 40px rgba($color, 0.8),
+    0 0 60px rgba($color, 0.6);
+}
+
+// === MIXIN PARA CARD HOVER ===
+@mixin card-hover-effect {
+    transition: all 0.3s ease;
+
+&:hover {
+    border-color: $color-primary;
+    box-shadow: 0 15px 60px rgba(255, 0, 0, 0.6);
+    transform: translateY(-10px);
+}
+}
+
+// === MIXIN PARA OVERLAY ===
+@mixin overlay($opacity: 0.5) {
+    position: relative;
+
+&::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, $opacity);
+    z-index: 1;
+}
+}
+
+// === MIXIN PARA ANIMACIÓN FADE IN ===
+@mixin fade-in-up($delay: 0s) {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s ease forwards;
+    animation-delay: $delay;
+}
+
+@keyframes fadeInUp {
+    to {
+    opacity: 1;
+    transform: translateY(0);
+}
+}
+
+// === MIXIN PARA RESET DE LISTA ===
+@mixin reset-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+// === MIXIN PARA IMAGEN CON ZOOM ===
+@mixin image-zoom-hover {
+    overflow: hidden;
+
+img {
+    transition: transform 0.4s ease;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+&:hover img {
+    transform: scale(1.1);
+}
+}

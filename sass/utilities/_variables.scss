@@ -1,0 +1,70 @@
+// _variables.scss
+// Variables SASS para Air Jordan Store
+
+// === COLORES ===
+// Paleta principal oscura con rojos vibrantes
+$color-primary: #ff0000;        // Rojo Jordan brillante
+$color-secondary: #000000;      // Negro absoluto
+$color-accent: #ffd700;         // Dorado para acentos premium
+$color-dark: #000000;           // Negro para backgrounds
+$color-darker: #0a0000;         // Negro con toque rojo
+$color-dark-red: #1a0000;       // Negro rojizo
+$color-text-light: #ffffff;     // Texto blanco
+$color-text-gray: #cccccc;      // Texto gris claro
+$color-text-dark-gray: #aaaaaa; // Texto gris medio
+$color-border: #2a2a2a;         // Bordes sutiles
+$color-card-bg: rgba(40, 0, 0, 0.9); // Fondo de tarjetas
+$color-hover: #cc0000;          // Rojo más oscuro para hover
+
+// === TIPOGRAFÍA ===
+$font-primary: 'Bebas Neue', sans-serif;     // Títulos impactantes
+$font-secondary: 'Rajdhani', sans-serif;     // Texto de cuerpo
+
+// Tamaños de fuente
+$font-size-base: 16px;
+$font-size-small: 14px;
+$font-size-medium: 18px;
+$font-size-large: 22px;
+$font-size-xlarge: 26px;
+$font-size-hero: 80px;
+$font-size-title: 56px;
+$font-size-subtitle: 36px;
+
+// Pesos de fuente
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// === ESPACIADO ===
+$spacing-xs: 8px;
+$spacing-sm: 16px;
+$spacing-md: 24px;
+$spacing-lg: 32px;
+$spacing-xl: 48px;
+$spacing-xxl: 64px;
+$spacing-huge: 80px;
+
+// === BREAKPOINTS RESPONSIVE ===
+$breakpoint-mobile: 576px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 992px;
+$breakpoint-large: 1200px;
+
+// === TRANSICIONES Y ANIMACIONES ===
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+// === SOMBRAS ===
+$shadow-small: 0 2px 8px rgba(0, 0, 0, 0.3);
+$shadow-medium: 0 5px 20px rgba(0, 0, 0, 0.5);
+$shadow-large: 0 10px 40px rgba(0, 0, 0, 0.8);
+$shadow-glow-red: 0 0 30px rgba(255, 0, 0, 1);
+$shadow-glow-gold: 0 0 25px rgba(255, 215, 0, 1);
+
+// === BORDER RADIUS ===
+$radius-small: 5px;
+$radius-medium: 10px;
+$radius-large: 15px;
+$radius-xl: 20px;

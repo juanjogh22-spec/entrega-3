@@ -1,0 +1,521 @@
+// styles.scss
+// Archivo principal SASS para Air Jordan Store
+
+// === IMPORTS ===
+@import 'variables';
+@import 'mixins';
+
+// === RESET Y BASE ===
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: $font-size-base;
+}
+
+body {
+    font-family: $font-secondary !important;
+    background-color: $color-secondary !important;
+    background-image: radial-gradient(circle at 20% 30%, $color-dark-red 0%, $color-secondary 50%, $color-darker 100%) !important;
+    color: $color-text-light !important;
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+// === HEADER Y NAVEGACIÓN ===
+.main-header {
+    @include gradient-bg(135deg, $color-secondary, $color-dark-red);
+    border-bottom: 3px solid $color-primary;
+    box-shadow: 0 5px 30px rgba(255, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    .navbar {
+    padding: $spacing-md $spacing-lg;
+
+    .navbar-brand {
+        .logo-text {
+        font-family: $font-primary;
+        font-size: 36px;
+        color: $color-primary;
+        letter-spacing: 5px;
+        @include text-glow($color-primary);
+        @include transition(all);
+
+        &:hover {
+        @include text-glow($color-accent);
+        color: $color-accent;
+        transform: scale(1.05);
+        }
+    }
+    }
+
+    .navbar-toggler {
+    border: 2px solid $color-primary;
+    
+    &:focus {
+        box-shadow: 0 0 0 0.25rem rgba(255, 0, 0, 0.5);
+    }
+    }
+
+    .navbar-nav {
+    .nav-link {
+        font-family: $font-primary;
+        font-size: 20px;
+        letter-spacing: 2px;
+        color: $color-text-light;
+        margin: 0 $spacing-sm;
+        padding: $spacing-xs $spacing-sm;
+        @include transition(all);
+
+        &:hover,
+        &.active {
+        color: $color-primary;
+        @include text-glow($color-primary);
+        }
+    }
+    }
+}
+}
+
+// === SECCIÓN HERO ===
+.hero-section {
+    @include gradient-bg(ellipse at center, $color-dark-red, $color-secondary);
+    min-height: 85vh;
+    @include flex-center;
+    padding: $spacing-huge 0;
+    position: relative;
+
+    .hero-content {
+    position: relative;
+    z-index: 2;
+
+    .hero-title {
+        font-family: $font-primary;
+        font-size: $font-size-hero;
+        color: $color-primary;
+        letter-spacing: 8px;
+        margin-bottom: $spacing-lg;
+        @include text-glow($color-primary);
+        @include fade-in-up(0.2s);
+    }
+
+    .hero-subtitle {
+        font-size: $font-size-large;
+        color: $color-text-gray;
+        margin-bottom: $spacing-xl;
+        max-width: 600px;
+        @include fade-in-up(0.4s);
+    }
+
+    .btn-hero {
+    @include button-base($color-primary, $color-text-light);
+    @include fade-in-up(0.6s);
+    }
+}
+
+.floating-shoe {
+    font-size: 220px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 50px rgba(255, 0, 0, 1));
+}
+}
+
+@keyframes float {
+    0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+}
+    50% {
+    transform: translateY(-25px) rotate(5deg);
+}
+}
+
+// === SECTION TITLE ===
+.section-title {
+    font-family: $font-primary;
+    font-size: $font-size-title;
+    color: $color-primary;
+    letter-spacing: 6px;
+    text-align: center;
+    margin: $spacing-xxl 0;
+    @include text-glow($color-primary);
+}
+
+// === CATEGORÍAS ===
+.categories-section {
+    @include gradient-bg(180deg, $color-secondary, $color-dark-red);
+    padding: $spacing-huge 0;
+
+.category-card {
+    @include gradient-bg(135deg, $color-card-bg, rgba(10, 10, 10, 0.9));
+    border: 2px solid rgba(255, 0, 0, 0.5);
+    border-radius: $radius-xl;
+    padding: $spacing-xl;
+    text-align: center;
+    box-shadow: $shadow-large, 0 0 30px rgba(255, 0, 0, 0.3);
+    @include card-hover-effect;
+
+    .category-icon {
+    font-size: 80px;
+    margin-bottom: $spacing-md;
+    }
+
+    .category-name {
+    font-family: $font-primary;
+    font-size: $font-size-subtitle;
+    color: $color-primary;
+    letter-spacing: 3px;
+    margin-bottom: $spacing-sm;
+    @include text-glow($color-primary);
+    }
+
+    .category-description {
+    color: $color-text-gray;
+    margin-bottom: $spacing-md;
+    }
+
+    .category-link {
+    color: $color-accent;
+    font-weight: $font-weight-bold;
+    text-decoration: none;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+    @include transition(all);
+
+    &:hover {
+        color: $color-primary;
+        @include text-glow($color-primary);
+    }
+    }
+}
+}
+
+// === PRODUCTOS ===
+.featured-products,
+.products-catalog {
+    background: $color-secondary;
+    padding: $spacing-huge 0;
+
+.product-card {
+    @include gradient-bg(135deg, $color-card-bg, rgba(10, 10, 10, 0.9));
+    border: 2px solid rgba(255, 0, 0, 0.3);
+    border-radius: $radius-large;
+    overflow: hidden;
+    box-shadow: $shadow-large;
+    @include card-hover-effect;
+    margin-bottom: $spacing-lg;
+
+    .product-image {
+        @include gradient-bg(135deg, $color-dark-red, $color-secondary);
+        height: 280px;
+        @include flex-center;
+        border-bottom: 2px solid rgba(255, 0, 0, 0.4);
+        position: relative;
+        @include image-zoom-hover;
+
+    .product-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        @include gradient-bg(135deg, $color-primary, $color-hover);
+        color: $color-text-light;
+        padding: 8px 15px;
+        border-radius: $radius-small;
+        font-family: $font-primary;
+        font-size: 12px;
+        letter-spacing: 2px;
+        box-shadow: $shadow-glow-red;
+        z-index: 10;
+
+        &.hot-badge {
+        @include gradient-bg(135deg, $color-accent, darken($color-accent, 10%));
+        color: $color-secondary;
+        box-shadow: $shadow-glow-gold;
+        }
+    }
+    }
+
+    .product-info {
+    padding: $spacing-md;
+
+    .product-name {
+        font-family: $font-primary;
+        font-size: $font-size-large;
+        color: $color-text-light;
+        letter-spacing: 2px;
+        margin-bottom: $spacing-xs;
+    }
+
+    .product-colorway {
+        color: $color-text-dark-gray;
+        font-size: $font-size-small;
+        margin-bottom: $spacing-sm;
+    }
+
+    .product-price {
+        font-family: $font-primary;
+        font-size: $font-size-xlarge;
+        color: $color-primary;
+        letter-spacing: 3px;
+        margin-bottom: $spacing-md;
+        text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+    }
+
+    .btn-add-cart {
+        @include gradient-bg(135deg, $color-secondary, $color-dark-red);
+        color: $color-primary;
+        border: 2px solid $color-primary;
+        padding: $spacing-sm $spacing-md;
+        font-family: $font-primary;
+        font-size: $font-size-small;
+        letter-spacing: 2px;
+        width: 100%;
+        border-radius: $radius-medium;
+        cursor: pointer;
+        @include transition(all);
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+
+        &:hover {
+        @include gradient-bg(135deg, $color-primary, $color-hover);
+        color: $color-text-light;
+        box-shadow: $shadow-glow-red;
+        transform: scale(1.05);
+        }
+    }
+    }
+}
+}
+
+// === PAGE HERO ===
+.page-hero {
+    @include gradient-bg(135deg, $color-dark-red, $color-secondary);
+    padding: $spacing-xxl 0;
+    border-bottom: 3px solid $color-primary;
+    text-align: center;
+
+.page-title {
+    font-family: $font-primary;
+    font-size: $font-size-title;
+    color: $color-primary;
+    letter-spacing: 8px;
+    margin-bottom: $spacing-md;
+    @include text-glow($color-primary);
+}
+
+.page-subtitle {
+    color: $color-text-gray;
+    font-size: $font-size-medium;
+}
+}
+
+// === HISTORY SECTION ===
+.history-section {
+    @include gradient-bg(180deg, $color-secondary, $color-darker);
+    padding: $spacing-huge 0;
+
+.history-intro {
+    color: $color-text-gray;
+    font-size: $font-size-medium;
+    text-align: center;
+    margin-bottom: $spacing-xxl;
+    line-height: 1.8;
+}
+
+.timeline-item {
+    margin-bottom: $spacing-xxl;
+
+    .timeline-content {
+    @include gradient-bg(135deg, $color-card-bg, rgba(10, 10, 10, 0.9));
+    padding: $spacing-xl;
+    border-radius: $radius-xl;
+    border-left: 5px solid $color-primary;
+    box-shadow: $shadow-large, 0 0 30px rgba(255, 0, 0, 0.2);
+    @include transition(all);
+
+    &:hover {
+        box-shadow: 0 15px 60px rgba(255, 0, 0, 0.6);
+        transform: translateX(10px);
+    }
+
+    .timeline-year {
+        font-family: $font-primary;
+        font-size: 38px;
+        color: $color-accent;
+        letter-spacing: 3px;
+        margin-bottom: $spacing-sm;
+        @include text-glow($color-accent);
+    }
+
+    .timeline-title {
+        font-family: $font-primary;
+        font-size: 26px;
+        color: $color-primary;
+        letter-spacing: 2px;
+        margin-bottom: $spacing-md;
+        text-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+    }
+
+    .timeline-text {
+        color: $color-text-gray;
+        line-height: 1.8;
+    }
+    }
+
+    .timeline-icon {
+    font-size: 80px;
+    text-align: center;
+    filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.6));
+    }
+}
+}
+
+// === VALUES SECTION ===
+.values-section {
+    background: $color-secondary;
+    padding: $spacing-huge 0;
+
+.value-card {
+    @include gradient-bg(135deg, $color-card-bg, rgba(10, 10, 10, 0.9));
+    border: 2px solid rgba(255, 0, 0, 0.3);
+    border-radius: $radius-xl;
+    padding: $spacing-xl;
+    text-align: center;
+    box-shadow: $shadow-large;
+    @include card-hover-effect;
+    height: 100%;
+
+    .value-icon {
+    font-size: 60px;
+    margin-bottom: $spacing-md;
+    }
+
+    .value-title {
+    font-family: $font-primary;
+    font-size: 24px;
+    color: $color-primary;
+    letter-spacing: 2px;
+    margin-bottom: $spacing-sm;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+    }
+
+    .value-text {
+    color: $color-text-gray;
+    line-height: 1.6;
+    }
+}
+}
+
+// === NEWSLETTER ===
+.newsletter-section {
+    @include gradient-bg(135deg, $color-darker, $color-secondary);
+    padding: $spacing-huge 0;
+    border-top: 3px solid $color-primary;
+    border-bottom: 3px solid $color-primary;
+
+.newsletter-title {
+    font-family: $font-primary;
+    font-size: 42px;
+    color: $color-primary;
+    text-align: center;
+    letter-spacing: 4px;
+    margin-bottom: $spacing-md;
+    @include text-glow($color-primary);
+}
+
+.newsletter-text {
+    color: $color-text-gray;
+    text-align: center;
+    font-size: $font-size-medium;
+    margin-bottom: $spacing-lg;
+}
+
+.form-control {
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(255, 0, 0, 0.5);
+    color: $color-text-light;
+    padding: $spacing-sm $spacing-md;
+
+    &:focus {
+    background: rgba(0, 0, 0, 0.9);
+    border-color: $color-primary;
+    color: $color-text-light;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    }
+
+    &::placeholder {
+    color: #888888;
+    }
+}
+
+.btn-subscribe {
+    @include button-base($color-primary, $color-text-light);
+    padding: $spacing-sm $spacing-xl;
+    font-size: $font-size-medium;
+}
+}
+
+// === FOOTER ===
+.main-footer {
+    @include gradient-bg(180deg, $color-secondary, $color-darker);
+    padding: $spacing-xxl 0 $spacing-lg;
+    border-top: 3px solid $color-primary;
+
+.footer-title {
+    font-family: $font-primary;
+    font-size: 24px;
+    color: $color-primary;
+    letter-spacing: 2px;
+    margin-bottom: $spacing-md;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+}
+
+.footer-text,
+    .footer-contact {
+    color: $color-text-gray;
+    margin-bottom: $spacing-sm;
+}
+
+.footer-links {
+    @include reset-list;
+
+    li {
+        margin-bottom: $spacing-xs;
+
+    a {
+        color: $color-text-gray;
+        text-decoration: none;
+        @include transition(all);
+
+        &:hover {
+        color: $color-primary;
+        text-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+        }
+    }
+    }
+}
+
+.footer-copyright {
+    color: #888888;
+    text-align: center;
+    margin-top: $spacing-xl;
+    font-size: $font-size-small;
+}
+}
+
+// === RESPONSIVE ===
+@include respond-to(mobile) {
+.hero-title {
+    font-size: 48px;
+} 
+.floating-shoe {
+    font-size: 100px;
+} 
+.section-title {
+    font-size: 42px;
+}
+}
